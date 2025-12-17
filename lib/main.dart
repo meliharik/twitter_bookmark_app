@@ -41,7 +41,8 @@ class MyApp extends StatelessWidget {
           create: (_) => BookmarkProvider(
             getBookmarksUseCase: getIt<GetBookmarksUseCase>(),
             deleteBookmarkUseCase: getIt<DeleteBookmarkUseCase>(),
-            updateBookmarkCategoryUseCase: getIt<UpdateBookmarkCategoryUseCase>(),
+            updateBookmarkCategoryUseCase:
+                getIt<UpdateBookmarkCategoryUseCase>(),
             getCategoriesUseCase: getIt<GetCategoriesUseCase>(),
           ),
         ),
@@ -51,9 +52,82 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.blue,
+            seedColor: const Color(0xFF1DA1F2), // Twitter blue
+            brightness: Brightness.light,
+            primary: const Color(0xFF1DA1F2),
+            secondary: const Color(0xFF14171A),
+            surface: Colors.white,
+            background: const Color(0xFFF5F8FA),
           ),
           useMaterial3: true,
+          scaffoldBackgroundColor: const Color(0xFFF5F8FA),
+          appBarTheme: const AppBarTheme(
+            elevation: 0,
+            centerTitle: true,
+            backgroundColor: Colors.white,
+            foregroundColor: Color(0xFF14171A),
+            titleTextStyle: TextStyle(
+              color: Color(0xFF14171A),
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          cardTheme: CardThemeData(
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: Colors.grey.shade200, width: 1),
+            ),
+            color: Colors.white,
+          ),
+          inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: Color(0xFF1DA1F2), width: 2),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: Colors.red, width: 1),
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 16,
+            ),
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              elevation: 0,
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              backgroundColor: const Color(0xFF1DA1F2),
+              foregroundColor: Colors.white,
+              textStyle: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(
+              foregroundColor: const Color(0xFF1DA1F2),
+              textStyle: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
         ),
         routerConfig: AppRouter.router,
       ),
