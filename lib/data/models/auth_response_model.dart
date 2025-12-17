@@ -1,0 +1,19 @@
+import 'package:json_annotation/json_annotation.dart';
+import '../../domain/entities/auth_response_entity.dart';
+
+part 'auth_response_model.g.dart';
+
+@JsonSerializable()
+class AuthResponseModel extends AuthResponseEntity {
+  const AuthResponseModel({
+    required super.token,
+    super.profilePictureUrl,
+    required super.isAdmin,
+    required super.twitterConnected,
+  });
+
+  factory AuthResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$AuthResponseModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AuthResponseModelToJson(this);
+}
